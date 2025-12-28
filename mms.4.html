@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Discovery System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        h2 {
+            color: #333;
+        }
+        .menu, .submenu {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        table, th, td {
+            border: 1px solid #999;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #ddd;
+        }
+        .sub-menu {
+            margin-left: 20px;
+            padding-left: 10px;
+            border-left: 3px solid #4CAF50;
+        }
+        .filter-section {
+            margin-bottom: 15px;
+        }
+        input[type="text"], input[type="number"], select {
+            padding: 5px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        .profile-details {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Match Discovery System</h1>
+</header>
+
+<main>
+    <div class="menu">
+        <h2>Main Menu</h2>
+        <button onclick="showSection('createProfile')">1. Create Profile</button>
+        <button onclick="showSection('potentialMatch')">2. Select Potential Match</button>
+        <button onclick="showSection('dashboard')">3. View Dashboard</button>
+        <button onclick="showSection('deleteProfile')">4. Delete Profile</button>
+        <button onclick="exitSystem()">5. Exit</button>
+    </div>
+
+    <!-- Create Profile Section -->
+    <div id="createProfile" class="submenu" style="display:none;">
+        <h3>Create Profile</h3>
+        <form id="profileForm">
+            <label>First Name:</label>
+            <input type="text" name="firstName" required>
+            <label>Last Name:</label>
+            <input type="text" name="lastName" required>
+            <label>Age:</label>
+            <input type="number" name="age" min="18" required>
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+            </select>
+            <label>Education Level (High School/Bachelor/Master/Other):</label>
+            <input type="text" name="education" placeholder="Comma separated if multiple">
+            <label>Degrees (if applicable):</label>
+            <input type="text" name="degrees" placeholder="Comma separated">
+            <label>Languages Known:</label>
+            <input type="text" name="languages" placeholder="Comma separated">
+            <label>Job:</label>
+            <input type="text" name="job">
+            <label>Religion:</label>
+            <select name="religion">
+                <option value="">Select</option>
+                <option value="Muslim">Muslim</option>
+                <option value="Christian">Christian</option>
+                <option value="Buddhist">Buddhist</option>
+                <option value="Atheist">Atheist</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>City:</label>
+            <select name="city">
+                <option value="">Select or leave empty</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Multan">Multan</option>
+                <option value="Quetta">Quetta</option>
+                <option value="Gujranwala">Gujranwala</option>
+                <option value="Sahiwal">Sahiwal</option>
+                <option value="Bahawalpur">Bahawalpur</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Abbottabad">Abbottabad</option>
+            </select>
+            <label>Marital Status:</label>
+            <select name="marital">
+                <option value="Bachelor">Bachelor</option>
+                <option value="Widowed">Widowed</option>
+                <option value="Divorced">Divorced</option>
+            </select>
+            <label>Height Range:</label>
+            <select name="height">
+                <option value="150-160">150-160</option>
+                <option value="161-170">161-170</option>
+                <option value="171-180">171-180</option>
+                <option value="181-190">181-190</option>
+                <option value="191-200">191-200</option>
+            </select>
+            <label>Weight Range:</label>
+            <select name="weight">
+                <option value="40-50">40-50</option>
+                <option value="51-60">51-60</option>
+                <option value="61-70">61-70</option>
+                <option value="71-80">71-80</option>
+                <option value="81-100">81-100</option>
+            </select>
+            <label>Personality:</label>
+            <select name="personality">
+                <option value="Introvert">Introvert</option>
+                <option value="Extrovert">Extrovert</option>
+                <option value="Ambivert">Ambivert</option>
+            </select>
+            <label>Interests/Hobbies:</label>
+            <input type="text" name="interests" placeholder="Comma separated">
+            <label>Email (mandatory):</label>
+            <input type="text" name="email" required>
+            <label>Contact (optional, 12 digits):</label>
+            <input type="text" name="contact" maxlength="12">
+            <label>Income (mandatory for male):</label>
+            <input type="number" name="income">
+            <label>Favorite Song (optional):</label>
+            <input type="text" name="song">
+            <label>Favorite Movie (optional):</label>
+            <input type="text" name="movie">
+            <label>Personal Note:</label>
+            <input type="text" name="note">
+
+            <button type="submit">Create Profile</button>
+        </form>
+    </div>
+
+    <!-- Placeholder for other sections (Potential Match, Dashboard, Delete) -->
+    <div id="potentialMatch" class="submenu" style="display:none;">
+        <h3>Select Potential Match</h3>
+        <button onclick="alert('View All Profiles')">1. View All Profiles & Send Request</button>
+        <button onclick="alert('Filter Profiles')">2. Apply Filters & View Profiles</button>
+        <button onclick="alert('Top 3 Suggested Matches')">3. Top 3 Suggested Matches</button>
+        <button onclick="hideSection('potentialMatch')">4. Back</button>
+    </div>
+
+    <div id="dashboard" class="submenu" style="display:none;">
+        <h3>Dashboard</h3>
+        <button onclick="alert('View Received Requests')">1. View Received Requests</button>
+        <button onclick="alert('View Sent Requests Status')">2. View Sent Requests Status</button>
+        <button onclick="alert('View Matches & Messages')">3. View Matches & Messages</button>
+        <button onclick="hideSection('dashboard')">4. Back</button>
+    </div>
+
+    <div id="deleteProfile" class="submenu" style="display:none;">
+        <h3>Delete Profile</h3>
+        <button onclick="alert('Delete Profile by ID/Password')">Delete Profile</button>
+        <button onclick="hideSection('deleteProfile')">Back</button>
+    </div>
+</main>
+
+<script>
+    function showSection(id){
+        document.querySelectorAll('.submenu').forEach(s=>s.style.display='none');
+        document.getElementById(id).style.display='block';
+    }
+    function hideSection(id){
+        document.getElementById(id).style.display='none';
+    }
+    function exitSystem(){
+        alert("Exiting system. Goodbye!");
+    }
+</script>
+
+</body>
+</html>
+
